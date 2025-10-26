@@ -44,4 +44,6 @@ val partest = Build.partest
 val partestSuite = Build.partestSuite
 val scalaTestSuite = Build.scalaTestSuite
 
+val golemExample1 = Build.golemExample1
+
 inThisBuild(Build.thisBuildSettings)

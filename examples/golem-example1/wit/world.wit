@@ -1,0 +1,5 @@
+package scala:example1;
+
+world example1 {
+    include golem:agent/agent-guest;
+}
