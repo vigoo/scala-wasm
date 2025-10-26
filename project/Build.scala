@@ -2117,6 +2117,27 @@ object Build {
       },
   ).withScalaJSCompiler.dependsOnLibrary
 
+  lazy val golemExample1: MultiScalaProject = MultiScalaProject(
+    id = "golemExample1", base = file("examples") / "golem-example1"
+  ).enablePlugins(
+    MyScalaJSPlugin
+  ).settings(
+    exampleSettings,
+    name := "Golem Example 1",
+    moduleName := "golem-example1",
+    // scalaJSUseMainModuleInitializer := true,
+    scalaJSLinkerConfig ~= {
+      _.withPrettyPrint(true)
+        .withExperimentalUseWebAssembly(true)
+        .withModuleKind(ModuleKind.ESModule)
+        .withWasmFeatures(
+          _.withTargetPureWasm(true)
+            .withComponentModel(true)
+            .withExceptionHandling(false)
+        )
+    },
+  ).withScalaJSCompiler.dependsOnLibrary
+
   lazy val helloworldComponentModel: MultiScalaProject = MultiScalaProject(
       id = "helloworldComponentModel", base = file("examples") / "helloworld-component-model"
   ).enablePlugins(
